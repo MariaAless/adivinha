@@ -1,11 +1,13 @@
 
 
-
-function App() {
+export function App() {
 
   return (
-    <p>Hello</p>
+    <div>
+      <h1>Hello</h1>
+      <button>Teste</button>
+    </div>
   )
 }
 
-export default App
+
