@@ -1,5 +1,5 @@
 import styles from "./app.module.css";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 import { WORDS, type Challenge } from "./utils/words";
 
@@ -14,8 +14,9 @@ export function App() {
   const [score,setScore] = useState(0)
   const [letter, setLetter] = useState("")
   const [challenge, setChallenge] = useState<Challenge | null>(null)
-  const [lettersUsed, setLettersUsed] = useState<LettersUsedProps[]>([]) 
-  
+  const [lettersUsed, setLettersUsed] = useState<LettersUsedProps[]>([])
+
+  const inputRef = useRef<HTMLInputElement>(null);
   const ATTEMPTS_MARGIN = 5
 
   function handleRestartGame() {
@@ -69,6 +70,9 @@ export function App() {
 
     //limpa o campo
     setLetter("")
+    
+    //bota o foco no input
+    inputRef.current?.focus();
    
   }
 
@@ -125,6 +129,7 @@ export function App() {
         <h4>Palpite</h4>
         <div className={styles.guess}>
           <Input  
+           ref={inputRef}
             autoFocus 
             maxLength={1} 
             placeholder="?" 
