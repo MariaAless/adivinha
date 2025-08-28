@@ -19,7 +19,10 @@ export function App() {
   const ATTEMPTS_MARGIN = 5
 
   function handleRestartGame() {
-    alert("Reiniciar o jogo!");
+     const isConfirmed = window.confirm("Você tem certe que deseja reiniciar?")// para saber se o usuario confirmou se quer reiniciar
+     if(isConfirmed){
+      startGame()
+     }
   }
 
   function startGame() {
