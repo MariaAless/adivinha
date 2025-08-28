@@ -8,12 +8,18 @@ import { Tip } from "./components/Tip";
 import { Letter } from "./components/Letter";
 import { Input } from "./components/Input";
 import { Button } from "./components/Button";
-import { LettersUsed } from "./components/LettersUsed";
+import { LettersUsed,type LettersUsedProps } from "./components/LettersUsed";
 
 export function App() {
   const [letter, setLetter] = useState("")
   const [attempts, setAttempts] = useState(0) 
   const [challenge, setChallenge] = useState<Challenge | null>(null)
+  const [lettersUsed, setLettersUsed] = useState<LettersUsedProps[]>([
+    {value:"X",correct:false},
+    {value:"R",correct:true},
+  
+    
+  ]) 
 
   function handleRestartGame() {
     alert("Reiniciar o jogo!");
@@ -53,7 +59,7 @@ export function App() {
           <Input autoFocus maxLength={1} placeholder="?" />
           <Button title="Confirmar" />
         </div>
-        <LettersUsed />
+        <LettersUsed data={lettersUsed}/>
       </main>
     </div>
   );
