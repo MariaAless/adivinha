@@ -32,6 +32,9 @@ export function App() {
     startGame();
   }, []);
 
+  if(!challenge){
+    return
+  }
   return (
     <div className={styles.container}>
       <main>
@@ -39,11 +42,11 @@ export function App() {
 
         <Tip tip="Uma das linguagens de programação mais utilizadas" />
         <div className={styles.word}>
-          <Letter value="A" />
-          <Letter value="B" />
-          <Letter value="E" />
-          <Letter value="" />
-          <Letter value="C" />
+          {challenge.word.split("").map(()=>(
+
+            <Letter value="" />
+          ))}
+         
         </div>
         <h4>Palpite</h4>
         <div className={styles.guess}>
