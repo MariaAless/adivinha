@@ -4,7 +4,7 @@ import styles from "./app.module.css"
 
 import { Header } from "./components/Header"
 import {Tip} from "./components/Tip"
-
+import { Letter } from "./components/Letter"
 
 export function App() {
 
@@ -16,7 +16,14 @@ export function App() {
     <div className={styles.container}>
       <main>
         <Header current={5} max={10} onRestart={handleRestartGame}/>
+
         <Tip tip="Uma das linguagens de programação mais utilizadas"/>
+
+        <Letter value="A"/>
+        <Letter value="B"/>
+        <Letter value="E"/>
+        <Letter value=""/>
+        <Letter value="C"/>
         </main>
     </div>
   )
