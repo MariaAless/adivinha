@@ -11,8 +11,8 @@ import { Button } from "./components/Button";
 import { LettersUsed,type LettersUsedProps } from "./components/LettersUsed";
 
 export function App() {
+  const [score,setScore] = useState(0)
   const [letter, setLetter] = useState("")
-  const [attempts, setAttempts] = useState(0) 
   const [challenge, setChallenge] = useState<Challenge | null>(null)
   const [lettersUsed, setLettersUsed] = useState<LettersUsedProps[]>([]) 
 
@@ -25,8 +25,9 @@ export function App() {
     const randomWord= WORDS[index]
     setChallenge(randomWord)
 
-    setAttempts(0) // sempre que o jogo começa o attempts é resetado  
+    setScore(0) // sempre que o jogo começa o score é resetado  
     setLetter("") // reseta o letter
+    setLettersUsed([])
   }
 
   function handleConfirm(){
@@ -47,9 +48,18 @@ export function App() {
       return alert("Você já utilizou a letra " + value)
     }
 
+    //identificando quantas letras ele encontrou 
+    const hits = challenge.word.toUpperCase().split("").filter((char)=> char === value).length
+
+    // se for maior que zero é um acerto 
+    const correct = hits > 0
+    const currentScore = score + hits // score mais a quantidade de acerto
+
 
     //salvar a letra
-    setLettersUsed((prevState)=>[...prevState, {value, correct: false}])
+    setLettersUsed((prevState)=>[...prevState, {value, correct}])
+
+    setScore(currentScore)
 
     //limpa o campo
     setLetter("")
@@ -64,14 +74,20 @@ export function App() {
   return (
     <div className={styles.container}>
       <main>
-        <Header current={attempts} max={10} onRestart={handleRestartGame} />
+        <Header current={score} max={10} onRestart={handleRestartGame} />
 
-        <Tip tip="Uma das linguagens de programação mais utilizadas" />
+        <Tip tip={challenge.tip}/>
+
         <div className={styles.word}>
-          {challenge.word.split("").map(()=>(
+          {challenge.word.split("").map((letter,index)=>{
+            const letterUsed = lettersUsed.find(
+              (user)=> user.value.toUpperCase() === letter.toUpperCase())
 
-            <Letter value="" />
-          ))}
+            return <Letter 
+                    key={index} 
+                    value={letterUsed?.value} 
+                    color={letterUsed?.correct ? "correct" : "default"}/>
+          })}
          
         </div>
         <h4>Palpite</h4>
