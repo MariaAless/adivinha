@@ -1,5 +1,3 @@
-//src/components/Letter/index.tsx
-
 import styles from "./styles.module.css"
 
 type Props ={
