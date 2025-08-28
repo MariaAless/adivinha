@@ -14,12 +14,7 @@ export function App() {
   const [letter, setLetter] = useState("")
   const [attempts, setAttempts] = useState(0) 
   const [challenge, setChallenge] = useState<Challenge | null>(null)
-  const [lettersUsed, setLettersUsed] = useState<LettersUsedProps[]>([
-    {value:"X",correct:false},
-    {value:"R",correct:true},
-  
-    
-  ]) 
+  const [lettersUsed, setLettersUsed] = useState<LettersUsedProps[]>([]) 
 
   function handleRestartGame() {
     alert("Reiniciar o jogo!");
@@ -34,6 +29,31 @@ export function App() {
     setLetter("") // reseta o letter
   }
 
+  function handleConfirm(){
+    if(!challenge){
+      return
+    }
+    if(!letter.trim()){ // verifica se o usuario digitou a letra
+      return alert("Digite uma letra")
+    }
+
+    
+
+    //recuperar o que o usuario digitou 
+    const value = letter.toUpperCase()
+    const exists = lettersUsed.find((used)=> used.value.toUpperCase() === value)
+
+    if(exists){
+      return alert("Você já utilizou a letra " + value)
+    }
+
+
+    //salvar a letra
+    setLettersUsed((prevState)=>[...prevState, {value, correct: false}])
+
+    //limpa o campo
+    setLetter("")
+  }
   useEffect(() => {
     startGame();
   }, []);
@@ -56,8 +76,14 @@ export function App() {
         </div>
         <h4>Palpite</h4>
         <div className={styles.guess}>
-          <Input autoFocus maxLength={1} placeholder="?" />
-          <Button title="Confirmar" />
+          <Input  
+            autoFocus 
+            maxLength={1} 
+            placeholder="?" 
+            value={letter}
+            onChange={(e)=> setLetter(e.target.value)} 
+            />
+          <Button title="Confirmar" onClick={handleConfirm} />
         </div>
         <LettersUsed data={lettersUsed}/>
       </main>
