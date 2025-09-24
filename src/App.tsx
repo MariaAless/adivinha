@@ -15,6 +15,7 @@ export function App() {
   const [letter, setLetter] = useState("")
   const [challenge, setChallenge] = useState<Challenge | null>(null)
   const [lettersUsed, setLettersUsed] = useState<LettersUsedProps[]>([])
+  const [shake, setShake] = useState(false)
 
   const inputRef = useRef<HTMLInputElement>(null);
   const ATTEMPTS_MARGIN = 5
@@ -44,7 +45,6 @@ export function App() {
       return alert("Digite uma letra")
     }
 
-    
 
     //recuperar o que o usuario digitou 
     const value = letter.toUpperCase()
@@ -70,9 +70,18 @@ export function App() {
 
     //limpa o campo
     setLetter("")
+
+    // verificar se o usuário não acertou 
+    if(!correct){
+      setShake(true)
+
+      setTimeout(()=> setShake(false),300) //desativa ele depois de um tempo
+    }
     
     //bota o foco no input
     inputRef.current?.focus();
+
+
    
   }
 
@@ -114,7 +123,7 @@ export function App() {
 
         <Tip tip={challenge.tip}/>
 
-        <div className={styles.word}>
+        <div className={`${styles.word} ${ shake && styles.shake}`}>
           {challenge.word.split("").map((letter,index)=>{
             const letterUsed = lettersUsed.find(
               (user)=> user.value.toUpperCase() === letter.toUpperCase())

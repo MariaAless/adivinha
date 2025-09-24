@@ -30,3 +30,34 @@
 
   margin-top: 0.75rem;
 }
+
+@keyframes shake {
+  0%{
+    /* movimentação na horizontal */
+    transform: translateX(0); 
+  }
+  25%{
+    /* vai para a esquerda */
+    transform: translateX(-10px);
+  }
+  50%{
+    /* vai para a direita */
+    transform: translateX(10px);
+  }
+  75%{
+    /* vai para a esquerda */
+    transform: translateX(-10px);
+  }
+  100%{
+    /* volta para zeroa */
+    transform: translateX(0);
+  }
+
+  
+
+}
+
+
+.shake{
+  animation: shake 0.3s ease-in-out;
+}
